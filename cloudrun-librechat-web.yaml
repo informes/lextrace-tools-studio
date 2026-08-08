@@ -1,0 +1,81 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  annotations:
+    run.googleapis.com/build-enable-automatic-updates: 'false'
+    run.googleapis.com/build-id: 929e2297-4e99-4558-b7c4-a66c23892c30
+    run.googleapis.com/build-image-uri: us-central1-docker.pkg.dev/project-studio-504801/cloud-run-source-deploy/librechat-web
+    run.googleapis.com/build-name: projects/598628205682/locations/us-central1/builds/929e2297-4e99-4558-b7c4-a66c23892c30
+    run.googleapis.com/build-source-location: gs://run-sources-project-studio-504801-us-central1/services/librechat-web/1786081771.310186-34094c3fa2cb40bf974e757e414e3699.zip#1786081954840315
+    run.googleapis.com/ingress: all
+    run.googleapis.com/ingress-status: all
+    run.googleapis.com/maxScale: '3'
+    run.googleapis.com/urls: '["https://librechat-web-598628205682.us-central1.run.app","https://librechat-web-xhskovv4ua-uc.a.run.app"]'
+  labels:
+    cloud.googleapis.com/location: us-central1
+  name: librechat-web
+  namespace: '598628205682'
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/maxScale: '3'
+        run.googleapis.com/client-name: gcloud
+        run.googleapis.com/client-version: 578.0.0
+        run.googleapis.com/startup-cpu-boost: 'true'
+      labels:
+        client.knative.dev/nonce: hkxawxiezm
+        run.googleapis.com/startupProbeType: Default
+    spec:
+      containerConcurrency: 80
+      containers:
+      - env:
+        - name: HOST
+          value: 0.0.0.0
+        - name: MONGO_URI
+          value: mongodb+srv://__REDACTED_USER_PASS__@librechat-cluster.xx38wod.mongodb.net/?appName=librechat-cluster
+        - name: CREDS_KEY
+          value: __REDACTED_SECRET__
+        - name: JWT_SECRET
+          value: __REDACTED_SECRET__
+        - name: JWT_REFRESH_SECRET
+          value: __REDACTED_SECRET__
+        - name: ALLOW_REGISTRATION
+          value: 'false'
+        - name: ALLOW_EMAIL_LOGIN
+          value: 'true'
+        - name: ENDPOINTS
+          value: google
+        - name: GOOGLE_MODELS
+          value: gemini-3.6-flash,gemini-3.5-flash,gemini-3.5-flash-lite,gemini-3.1-pro,gemini-3.1-flash-lite,gemini-2.5-pro,gemini-2.5-flash,gemini-2.5-flash-lite,gemini-2.0-flash,gemini-2.0-flash-lite
+        - name: GOOGLE_LOC
+          value: global
+        image: us-central1-docker.pkg.dev/project-studio-504801/cloud-run-source-deploy/librechat-web@sha256:20e480fc5cd6f65aa7dab7087b503d5df4babd70f73b0814fa1a642b71b2a8c4
+        ports:
+        - containerPort: 3080
+          name: http1
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 2Gi
+        startupProbe:
+          failureThreshold: 1
+          periodSeconds: 240
+          tcpSocket:
+            port: 3080
+          timeoutSeconds: 240
+        volumeMounts:
+        - mountPath: /app/api/data
+          name: librechat-vertex-key-wal-hap
+      serviceAccountName: librechat-vertex@project-studio-504801.iam.gserviceaccount.com
+      timeoutSeconds: 300
+      volumes:
+      - name: librechat-vertex-key-wal-hap
+        secret:
+          items:
+          - key: latest
+            path: auth.json
+          secretName: librechat-vertex-key
+  traffic:
+  - latestRevision: true
+    percent: 100
