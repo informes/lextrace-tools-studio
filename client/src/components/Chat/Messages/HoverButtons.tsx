@@ -6,6 +6,7 @@ import { useGenerationsByLatest, useLocalize } from '~/hooks';
 import { Fork } from '~/components/Conversations';
 import MessageAudio from './MessageAudio';
 import Feedback from './Feedback';
+import MessageMoreMenu, { type ContextDestinationChange } from './MessageMoreMenu';
 import { cn } from '~/utils';
 import store from '~/store';
 
@@ -189,6 +190,14 @@ const HoverButtons = ({
 
   const handleCopy = () => copyToClipboard(setIsCopied);
 
+  const handleContextDestination = (change: ContextDestinationChange) => {
+    window.dispatchEvent(
+      new CustomEvent<ContextDestinationChange>('lt:context-destination-change', {
+        detail: change,
+      }),
+    );
+  };
+
   return (
     <div className="group visible flex justify-center gap-0.5 self-end focus-within:outline-none lg:justify-start">
       {/* Text to Speech */}
@@ -280,6 +289,16 @@ const HoverButtons = ({
           className="active"
         />
       )}
+
+      <MessageMoreMenu
+        messageId={message.messageId}
+        isCreatedByUser={isCreatedByUser}
+        model={message.model}
+        endpoint={message.endpoint ?? endpoint}
+        createdAt={message.createdAt ?? message.clientTimestamp}
+        tokenCount={message.tokenCount}
+        onApplyDestination={handleContextDestination}
+      />
     </div>
   );
 };
