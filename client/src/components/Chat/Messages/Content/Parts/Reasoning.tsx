@@ -43,7 +43,19 @@ const Reasoning = memo(({ reasoning, isLast }: ReasoningProps) => {
   const [isBarVisible, setIsBarVisible] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const { style: expandStyle, ref: expandRef } = useExpandCollapse(isExpanded);
-  const { isSubmitting, isLatestMessage, nextType } = useMessageContext();
+  const { isSubmitting, isLatestMessage, nextType, model, createdAt } =
+    useMessageContext();
+
+  const responseMetadata = useMemo(() => {
+    const formattedDate = createdAt
+      ? new Intl.DateTimeFormat('es-AR', {
+          dateStyle: 'medium',
+          timeStyle: 'short',
+        }).format(new Date(createdAt))
+      : null;
+
+    return [model, formattedDate].filter(Boolean).join(' · ');
+  }, [model, createdAt]);
 
   // Strip <think> tags from the reasoning content (modern format)
   const reasoningText = useMemo(() => {
@@ -118,6 +130,9 @@ const Reasoning = memo(({ reasoning, isLast }: ReasoningProps) => {
           style={expandStyle}
         >
           <div className="relative overflow-hidden" ref={expandRef}>
+            {responseMetadata && (
+              <div className="lt-reasoning-metadata">{responseMetadata}</div>
+            )}
             <ThinkingContent>{reasoningText}</ThinkingContent>
             <FloatingThinkingBar
               isVisible={isBarVisible && isExpanded}
