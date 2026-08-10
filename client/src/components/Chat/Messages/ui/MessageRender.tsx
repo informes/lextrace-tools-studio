@@ -158,8 +158,18 @@ const MessageRender = memo(function MessageRender({
       isExpanded: false as const,
       isSubmitting,
       conversationId: conversation?.conversationId,
+      model: msg?.model,
+      createdAt: msg?.createdAt ?? msg?.clientTimestamp,
     }),
-    [messageId, conversation?.conversationId, isSubmitting, isLatestMessage],
+    [
+      messageId,
+      conversation?.conversationId,
+      isSubmitting,
+      isLatestMessage,
+      msg?.model,
+      msg?.createdAt,
+      msg?.clientTimestamp,
+    ],
   );
 
   if (!msg) {

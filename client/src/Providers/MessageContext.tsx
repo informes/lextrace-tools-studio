@@ -6,6 +6,8 @@ type MessageContext = {
   partIndex?: number;
   isExpanded: boolean;
   conversationId?: string | null;
+  model?: string | null;
+  createdAt?: string | null;
   /** Submission state for cursor display - only true for latest message when submitting */
   isSubmitting?: boolean;
   /** Whether this is the latest message in the conversation */

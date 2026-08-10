@@ -38,6 +38,8 @@ type PartWithContextProps = {
   isLastPart: boolean;
   messageId: string;
   conversationId?: string | null;
+  model?: string | null;
+  createdAt?: string | null;
   nextType?: string;
   isSubmitting: boolean;
   isLatestMessage?: boolean;
@@ -54,6 +56,8 @@ const PartWithContext = memo(function PartWithContext({
   isLastPart,
   messageId,
   conversationId,
+  model,
+  createdAt,
   nextType,
   isSubmitting,
   isLatestMessage,
@@ -68,12 +72,14 @@ const PartWithContext = memo(function PartWithContext({
       messageId,
       isExpanded: true as const,
       conversationId,
+      model,
+      createdAt,
       partIndex: idx,
       nextType,
       isSubmitting,
       isLatestMessage,
     }),
-    [messageId, conversationId, idx, nextType, isSubmitting, isLatestMessage],
+    [messageId, conversationId, model, createdAt, idx, nextType, isSubmitting, isLatestMessage],
   );
 
   return (
@@ -107,6 +113,7 @@ type ContentPartsProps = {
   manualSkills?: string[];
   /** ISO timestamp of the parent message, surfaced in parallel column headers. */
   createdAt?: string | null;
+  model?: string | null;
   conversationId?: string | null;
   attachments?: TAttachment[];
   searchResults?: { [key: string]: SearchResultData };
@@ -145,6 +152,7 @@ const ContentParts = memo(function ContentParts({
   isCreatedByUser,
   isLatestMessage,
   createdAt,
+  model,
 }: ContentPartsProps) {
   const attachmentMap = useMemo(() => mapAttachments(attachments ?? []), [attachments]);
   const effectiveIsSubmitting = isLatestMessage ? isSubmitting : false;
@@ -238,6 +246,8 @@ const ContentParts = memo(function ContentParts({
           messageId={messageId}
           isLastPart={isLastPart}
           conversationId={conversationId}
+          model={model}
+          createdAt={createdAt}
           isLatestMessage={isLatestMessage}
           isCreatedByUser={isCreatedByUser}
           nextType={content?.[idx + 1]?.type}
@@ -250,6 +260,8 @@ const ContentParts = memo(function ContentParts({
       attachmentMap,
       content,
       conversationId,
+      model,
+      createdAt,
       effectiveIsSubmitting,
       isCreatedByUser,
       isLast,
@@ -269,6 +281,8 @@ const ContentParts = memo(function ContentParts({
           messageId={messageId}
           isLastPart={isLastPart}
           conversationId={conversationId}
+          model={model}
+          createdAt={createdAt}
           isLatestMessage={isLatestMessage}
           isCreatedByUser={isCreatedByUser}
           nextType={content?.[idx + 1]?.type}
@@ -283,6 +297,8 @@ const ContentParts = memo(function ContentParts({
       attachmentMap,
       content,
       conversationId,
+      model,
+      createdAt,
       effectiveIsSubmitting,
       isCreatedByUser,
       isLast,

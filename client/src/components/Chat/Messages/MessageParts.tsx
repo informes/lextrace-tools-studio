@@ -151,6 +151,8 @@ export default function Message(props: TMessageProps) {
                     searchResults={searchResults}
                     manualSkills={message.manualSkills}
                     messageId={message.messageId}
+                    model={message.model}
+                    createdAt={message.createdAt ?? message.clientTimestamp}
                     setSiblingIdx={setSiblingIdx}
                     isCreatedByUser={message.isCreatedByUser}
                     conversationId={conversation?.conversationId}
