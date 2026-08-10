@@ -30,6 +30,8 @@ spec:
       containerConcurrency: 80
       containers:
       - env:
+ - name: APP_TITLE
+ value: Context Driver Studio
         - name: HOST
           value: 0.0.0.0
         - name: MONGO_URI
