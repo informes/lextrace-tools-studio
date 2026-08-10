@@ -112,6 +112,7 @@ export default function Message(props: TMessageProps) {
               baseClasses.common,
               baseClasses.chat,
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-xheavy',
+              isCreatedByUser ? 'lt-message-user' : 'lt-message-assistant',
               'message-render',
             )}
           >
@@ -126,7 +127,7 @@ export default function Message(props: TMessageProps) {
               className={cn(
                 'relative flex flex-col',
                 hasParallelContent ? 'w-full' : 'w-11/12',
-                isCreatedByUser ? 'user-turn' : 'agent-turn',
+                isCreatedByUser ? 'user-turn lt-user-turn' : 'agent-turn lt-agent-turn',
               )}
             >
               {!hasParallelContent && (

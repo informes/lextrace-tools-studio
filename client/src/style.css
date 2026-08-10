@@ -2962,3 +2962,41 @@ html {
 .sharepoint-picker-bg {
   background-color: #f5f5f5;
 }
+
+
+/* Context Driver Studio M13: message geometry */
+.message-render.lt-message-user {
+  flex: 0 1 auto;
+  width: min(68%, 42rem);
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: 2.5rem;
+  flex-direction: row;
+}
+
+.message-render.lt-message-user > div:first-child,
+.message-render.lt-message-assistant > div:first-child {
+  display: none;
+}
+
+.lt-message-user .lt-user-turn {
+  width: 100%;
+}
+
+.lt-message-user .message-content {
+  border-radius: 0.875rem;
+  background: rgb(45 45 45);
+  padding: 0.8125rem 1.0625rem;
+}
+
+.lt-message-user h2,
+.lt-message-assistant h2 {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .message-render.lt-message-user {
+    width: min(88%, 42rem);
+    margin-right: 0.75rem;
+  }
+}

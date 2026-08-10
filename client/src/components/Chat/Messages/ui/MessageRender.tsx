@@ -193,7 +193,7 @@ const MessageRender = memo(function MessageRender({
         baseClasses.common,
         baseClasses.chat,
         conditionalClasses.focus,
-        msg.isCreatedByUser ? 'flex-row-reverse' : 'flex-row',
+        msg.isCreatedByUser ? 'lt-message-user' : 'lt-message-assistant',
         'message-render',
       )}
     >
@@ -209,7 +209,7 @@ const MessageRender = memo(function MessageRender({
         className={cn(
           'relative flex flex-col',
           hasParallelContent ? 'w-full' : 'w-11/12',
-          msg.isCreatedByUser ? 'user-turn' : 'agent-turn',
+          msg.isCreatedByUser ? 'user-turn lt-user-turn' : 'agent-turn lt-agent-turn',
         )}
       >
         {!hasParallelContent && (
