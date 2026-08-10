@@ -193,6 +193,7 @@ const MessageRender = memo(function MessageRender({
         baseClasses.common,
         baseClasses.chat,
         conditionalClasses.focus,
+        msg.isCreatedByUser ? 'flex-row-reverse' : 'flex-row',
         'message-render',
       )}
     >
