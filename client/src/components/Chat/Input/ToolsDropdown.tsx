@@ -12,6 +12,9 @@ import {
 } from 'librechat-data-provider';
 import { useLocalize, useHasAccess, useAgentCapabilities } from '~/hooks';
 import ArtifactsSubMenu from '~/components/Chat/Input/ArtifactsSubMenu';
+import ContextSendSubMenu, {
+  type NextPromptContextMode,
+} from '~/components/Chat/Input/ContextSendSubMenu';
 import MCPSubMenu from '~/components/Chat/Input/MCPSubMenu';
 import { useGetStartupConfig } from '~/data-provider';
 import { useBadgeRowContext } from '~/Providers';
@@ -55,6 +58,8 @@ const ToolsDropdown = ({ disabled }: ToolsDropdownProps) => {
   });
 
   const [isPopoverActive, setIsPopoverActive] = useState(false);
+  const [nextPromptContextMode, setNextPromptContextMode] =
+    useState<NextPromptContextMode>('main');
   const isDisabled = disabled ?? false;
   const {
     skills,
@@ -286,6 +291,24 @@ const ToolsDropdown = ({ disabled }: ToolsDropdownProps) => {
       ),
     });
   }
+
+  dropdownItems.push({
+    hideOnClick: false,
+    render: (props) => (
+      <ContextSendSubMenu
+        {...props}
+        mode={nextPromptContextMode}
+        onModeChange={(mode) => {
+          setNextPromptContextMode(mode);
+          window.dispatchEvent(
+            new CustomEvent<NextPromptContextMode>('lt:next-prompt-context-mode', {
+              detail: mode,
+            }),
+          );
+        }}
+      />
+    ),
+  });
 
   if (artifactsEnabled && setIsArtifactsPinned != null) {
     dropdownItems.push({
