@@ -402,6 +402,12 @@ class BaseClient {
       if (referencedQuotes != null) {
         userMessage.quotes = referencedQuotes;
       }
+      const requestDestination = this.options.req?.body?.ltContextDestination;
+      if (['main', 'rag', 'reserve', 'excluded'].includes(requestDestination)) {
+        userMessage.ltContextDestination = requestDestination;
+      } else {
+        userMessage.ltContextDestination = 'main';
+      }
     }
 
     if (typeof opts?.getReqData === 'function') {
