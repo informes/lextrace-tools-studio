@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useCallback } from 'react';
+import { useRecoilState } from 'recoil';
 import * as Ariakit from '@ariakit/react';
 import { TooltipAnchor, DropdownPopup, PinIcon, VectorIcon } from '@librechat/client';
 import { Globe, ScrollText, Settings, Settings2, TerminalSquareIcon } from 'lucide-react';
@@ -12,13 +13,12 @@ import {
 } from 'librechat-data-provider';
 import { useLocalize, useHasAccess, useAgentCapabilities } from '~/hooks';
 import ArtifactsSubMenu from '~/components/Chat/Input/ArtifactsSubMenu';
-import ContextSendSubMenu, {
-  type NextPromptContextMode,
-} from '~/components/Chat/Input/ContextSendSubMenu';
+import ContextSendSubMenu from '~/components/Chat/Input/ContextSendSubMenu';
 import MCPSubMenu from '~/components/Chat/Input/MCPSubMenu';
 import { useGetStartupConfig } from '~/data-provider';
-import { useBadgeRowContext } from '~/Providers';
+import { useBadgeRowContext, useChatContext } from '~/Providers';
 import { cn } from '~/utils';
+import store from '~/store';
 
 interface ToolsDropdownProps {
   disabled?: boolean;
@@ -27,6 +27,7 @@ interface ToolsDropdownProps {
 const ToolsDropdown = ({ disabled }: ToolsDropdownProps) => {
   const localize = useLocalize();
   const context = useBadgeRowContext();
+  const { conversation } = useChatContext();
   const { data: startupConfig } = useGetStartupConfig();
 
   const { codeEnabled, webSearchEnabled, artifactsEnabled, fileSearchEnabled, skillsEnabled } =
@@ -58,8 +59,10 @@ const ToolsDropdown = ({ disabled }: ToolsDropdownProps) => {
   });
 
   const [isPopoverActive, setIsPopoverActive] = useState(false);
-  const [nextPromptContextMode, setNextPromptContextMode] =
-    useState<NextPromptContextMode>('main');
+  const conversationId = conversation?.conversationId ?? 'new';
+  const [nextPromptContextMode, setNextPromptContextMode] = useRecoilState(
+    store.nextPromptContextModeByConvoId(conversationId),
+  );
   const isDisabled = disabled ?? false;
   const {
     skills,
