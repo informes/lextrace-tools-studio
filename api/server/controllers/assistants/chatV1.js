@@ -475,6 +475,7 @@ const chatV1 = async (req, res) => {
         file_ids,
         conversationId,
         isCreatedByUser: true,
+        ltContextDestination,
         assistant_id,
         thread_id,
         model: assistant_id,
