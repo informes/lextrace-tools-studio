@@ -10,6 +10,7 @@ import {
   ArtifactModes,
   PermissionTypes,
   defaultAgentCapabilities,
+ type NextPromptContextMode,
 } from 'librechat-data-provider';
 import { useLocalize, useHasAccess, useAgentCapabilities } from '~/hooks';
 import ArtifactsSubMenu from '~/components/Chat/Input/ArtifactsSubMenu';
