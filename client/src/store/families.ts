@@ -252,6 +252,17 @@ const activePromptByIndex = atomFamily<string | undefined, string | number | nul
   default: undefined,
 });
 
+export type NextPromptContextMode = 'main' | 'main_plus_reserve' | 'reserve_only';
+
+/**
+ * Context mode selected for the next submission in a conversation.
+ * Non-main modes are transactional and must reset to `main` after a successful send.
+ */
+const nextPromptContextModeByConvoId = atomFamily<NextPromptContextMode, string>({
+  key: 'nextPromptContextModeByConvoId',
+  default: 'main',
+});
+
 const showMentionPopoverFamily = atomFamily<boolean, string | number | null>({
   key: 'showMentionPopoverByIndex',
   default: false,
@@ -461,6 +472,7 @@ export default {
   globalAudioFetchingFamily,
   showPlusPopoverFamily,
   activePromptByIndex,
+  nextPromptContextModeByConvoId,
   useClearSubmissionState,
   showPromptsPopoverFamily,
   showSkillsPopoverFamily,
