@@ -41,6 +41,9 @@ export interface IMessage extends Document {
   addedConvo?: boolean;
   metadata?: Record<string, unknown>;
   ltContextDestination?: 'main' | 'rag' | 'reserve' | 'excluded';
+  ltCurationComment?: string;
+  ltCuratedAt?: Date;
+  ltCuratedBy?: string;
   contextMeta?: {
     calibrationRatio?: number;
     encoding?: string;

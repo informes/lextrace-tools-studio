@@ -122,6 +122,9 @@ const messageSchema: Schema<IMessage> = new Schema(
       enum: ['main', 'rag', 'reserve', 'excluded'],
       default: 'main',
     },
+    ltCurationComment: { type: String, maxlength: 2000, default: undefined },
+    ltCuratedAt: { type: Date, default: undefined },
+    ltCuratedBy: { type: String, default: undefined },
     contextMeta: {
       type: {
         calibrationRatio: { type: Number },

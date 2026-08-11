@@ -780,6 +780,9 @@ export const tMessageSchema = z.object({
   metadata: z.record(z.unknown()).optional(),
   /** Context destination assigned by Context Driver Studio. */
   ltContextDestination: z.enum(['main', 'rag', 'reserve', 'excluded']).optional(),
+  ltCurationComment: z.string().max(2000).optional(),
+  ltCuratedAt: z.string().optional(),
+  ltCuratedBy: z.string().optional(),
   /** Output tokens for assistant messages, calibrated prompt-side estimate for user messages */
   tokenCount: z.number().optional(),
   contextMeta: z

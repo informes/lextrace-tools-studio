@@ -312,6 +312,10 @@ export function createMessageMethods(mongoose: typeof import('mongoose')): Messa
         tokenCount: updatedMessage.tokenCount,
         feedback: updatedMessage.feedback,
         endpoint: updatedMessage.endpoint,
+        ltContextDestination: updatedMessage.ltContextDestination,
+        ltCurationComment: updatedMessage.ltCurationComment,
+        ltCuratedAt: updatedMessage.ltCuratedAt,
+        ltCuratedBy: updatedMessage.ltCuratedBy,
       };
     } catch (err) {
       logger.error('Error updating message:', err);
