@@ -337,6 +337,8 @@ export type TAskProps = {
   conversationId?: string | null;
   messageId?: string | null;
   clientTimestamp?: string;
+  /** Context mode selected for this execution. */
+  ltContextMode?: t.NextPromptContextMode;
 };
 
 export type TOptions = {

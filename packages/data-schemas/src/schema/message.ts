@@ -117,6 +117,11 @@ const messageSchema: Schema<IMessage> = new Schema(
       type: String,
     },
     metadata: { type: mongoose.Schema.Types.Mixed },
+    ltContextDestination: {
+      type: String,
+      enum: ['main', 'rag', 'reserve', 'excluded'],
+      default: 'main',
+    },
     contextMeta: {
       type: {
         calibrationRatio: { type: Number },

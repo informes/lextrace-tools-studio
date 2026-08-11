@@ -40,6 +40,7 @@ export interface IMessage extends Document {
   iconURL?: string;
   addedConvo?: boolean;
   metadata?: Record<string, unknown>;
+  ltContextDestination?: 'main' | 'rag' | 'reserve' | 'excluded';
   contextMeta?: {
     calibrationRatio?: number;
     encoding?: string;

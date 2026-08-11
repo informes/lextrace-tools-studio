@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useRecoilValue, useSetRecoilState } from 'recoil';
+import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { replaceSpecialVars } from 'librechat-data-provider';
 import { useChatContext, useChatFormContext, useAddedChatContext } from '~/Providers';
 import { useLatestMessage } from '~/hooks/Messages/useLatestMessage';
@@ -11,10 +11,14 @@ export default function useSubmitMessage() {
   const { user } = useAuthContext();
   const methods = useChatFormContext();
   const { conversation: addedConvo } = useAddedChatContext();
-  const { ask, index, getMessages, setMessages } = useChatContext();
+  const { ask, index, conversation, getMessages, setMessages } = useChatContext();
   const latestMessage = useLatestMessage(index);
 
   const autoSendPrompts = useRecoilValue(store.autoSendPrompts);
+  const conversationId = conversation?.conversationId ?? 'new';
+  const [nextPromptContextMode, setNextPromptContextMode] = useRecoilState(
+    store.nextPromptContextModeByConvoId(conversationId),
+  );
   const setActivePrompt = useSetRecoilState(store.activePromptByIndex(index));
 
   const submitMessage = useCallback(
@@ -33,6 +37,7 @@ export default function useSubmitMessage() {
       const submitted = ask(
         {
           text: data.text,
+          ltContextMode: nextPromptContextMode,
         },
         {
           addedConvo: addedConvo ?? undefined,
@@ -41,9 +46,19 @@ export default function useSubmitMessage() {
       if (submitted === false) {
         return false;
       }
+      setNextPromptContextMode('main');
       methods.reset();
     },
-    [ask, methods, addedConvo, setMessages, getMessages, latestMessage],
+    [
+      ask,
+      methods,
+      addedConvo,
+      setMessages,
+      getMessages,
+      latestMessage,
+      nextPromptContextMode,
+      setNextPromptContextMode,
+    ],
   );
 
   const submitPrompt = useCallback(

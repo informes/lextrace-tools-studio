@@ -266,6 +266,7 @@ export default function useChatFunctions({
       parentMessageId = null,
       conversationId = null,
       messageId = null,
+      ltContextMode = 'main',
     },
     {
       editedContent = null,
@@ -297,6 +298,7 @@ export default function useChatFunctions({
     }
 
     conversationId = conversationId ?? conversation?.conversationId ?? null;
+    const ltContextDestination = ltContextMode === 'reserve_only' ? 'reserve' : 'main';
     if (conversationId == 'search') {
       console.error('cannot send any message under search view!');
       return;
@@ -465,6 +467,7 @@ export default function useChatFunctions({
       messageId: isContinued && messageId != null && messageId ? messageId : intermediateId,
       thread_id,
       error: false,
+      ltContextDestination,
       /**
        * UI-only metadata. Survives reload because the backend persists the
        * field on the message schema, and `SkillPills` reads straight
@@ -527,6 +530,7 @@ export default function useChatFunctions({
       model: convo?.model,
       error: false,
       iconURL,
+      ltContextDestination,
       /**
        * Seed the assistant placeholder with the turn's manually-invoked
        * skill names so `ContentParts` can render interim `SkillCall` cards
@@ -620,6 +624,7 @@ export default function useChatFunctions({
       editedContent,
       addedConvo,
       manualSkills: manualSkills.length > 0 ? manualSkills : undefined,
+      ltContextMode,
     };
 
     if (isRegenerate) {
