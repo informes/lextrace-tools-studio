@@ -2,6 +2,7 @@ import React, { useState, useMemo, memo } from 'react';
 import { useRecoilState } from 'recoil';
 import { EditIcon, Clipboard, CheckMark, ContinueIcon, RegenerateIcon } from '@librechat/client';
 import type { TConversation, TMessage, TFeedback } from 'librechat-data-provider';
+import { useUpdateContextDestinationMutation } from 'librechat-data-provider/react-query';
 import { useGenerationsByLatest, useLocalize } from '~/hooks';
 import { Fork } from '~/components/Conversations';
 import MessageAudio from './MessageAudio';
@@ -131,6 +132,10 @@ const HoverButtons = ({
   const localize = useLocalize();
   const [isCopied, setIsCopied] = useState(false);
   const [TextToSpeech] = useRecoilState<boolean>(store.textToSpeech);
+  const contextDestinationMutation = useUpdateContextDestinationMutation(
+    conversation?.conversationId ?? '',
+    message.messageId,
+  );
 
   const endpoint = useMemo(() => {
     if (!conversation) {
@@ -191,11 +196,14 @@ const HoverButtons = ({
   const handleCopy = () => copyToClipboard(setIsCopied);
 
   const handleContextDestination = (change: ContextDestinationChange) => {
-    window.dispatchEvent(
-      new CustomEvent<ContextDestinationChange>('lt:context-destination-change', {
-        detail: change,
-      }),
-    );
+    if (!conversation?.conversationId) {
+      return;
+    }
+    contextDestinationMutation.mutate({
+      destination: change.destination,
+      comment: change.comment,
+      excludeLinkedResponse: change.excludeLinkedResponse,
+    });
   };
 
   return (
