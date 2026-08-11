@@ -382,6 +382,96 @@ router.put('/:conversationId/:messageId', validateMessageReq, async (req, res) =
   }
 });
 
+router.put(
+  '/:conversationId/:messageId/context-destination',
+  validateMessageReq,
+  async (req, res) => {
+    try {
+      const { conversationId, messageId } = req.params;
+      const { destination, comment, excludeLinkedResponse = false } = req.body;
+      const userId = req?.user?.id;
+      const allowedDestinations = new Set(['main', 'rag', 'reserve', 'excluded']);
+
+      if (!allowedDestinations.has(destination)) {
+        return res.status(400).json({ error: 'Invalid context destination' });
+      }
+      if (comment != null && typeof comment !== 'string') {
+        return res.status(400).json({ error: 'Invalid curation comment' });
+      }
+      if (typeof excludeLinkedResponse !== 'boolean') {
+        return res.status(400).json({ error: 'Invalid linked response option' });
+      }
+
+      const sourceMessage = (
+        await db.getMessages(
+          { conversationId, messageId, user: userId },
+          'messageId conversationId parentMessageId isCreatedByUser',
+          { limit: 1 },
+        )
+      )?.[0];
+      if (!sourceMessage) {
+        return res.status(404).json({ error: 'Message not found' });
+      }
+      if (excludeLinkedResponse && (destination !== 'excluded' || !sourceMessage.isCreatedByUser)) {
+        return res.status(400).json({
+          error: 'Linked response exclusion requires an excluded user message',
+        });
+      }
+
+      const ltCuratedAt = new Date();
+      const ltCurationComment = comment?.trim() || undefined;
+      const updatedMessages = [
+        await db.updateMessage(
+          userId,
+          {
+            messageId,
+            ltContextDestination: destination,
+            ltCurationComment,
+            ltCuratedAt,
+            ltCuratedBy: userId,
+          },
+          { context: 'updateContextDestination' },
+        ),
+      ];
+
+      if (excludeLinkedResponse) {
+        const linkedResponse = (
+          await db.getMessages(
+            {
+              conversationId,
+              parentMessageId: messageId,
+              user: userId,
+              isCreatedByUser: false,
+            },
+            'messageId',
+            { limit: 1 },
+          )
+        )?.[0];
+        if (linkedResponse?.messageId) {
+          updatedMessages.push(
+            await db.updateMessage(
+              userId,
+              {
+                messageId: linkedResponse.messageId,
+                ltContextDestination: 'excluded',
+                ltCurationComment,
+                ltCuratedAt,
+                ltCuratedBy: userId,
+              },
+              { context: 'excludeLinkedResponse' },
+            ),
+          );
+        }
+      }
+
+      return res.status(200).json({ conversationId, destination, updatedMessages });
+    } catch (error) {
+      logger.error('Error updating context destination:', error);
+      return res.status(500).json({ error: 'Failed to update context destination' });
+    }
+  },
+);
+
 router.put('/:conversationId/:messageId/feedback', validateMessageReq, async (req, res) => {
   try {
     const { conversationId, messageId } = req.params;
