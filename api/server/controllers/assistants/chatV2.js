@@ -70,6 +70,7 @@ const chatV2 = async (req, res) => {
     conversationId: convoId,
     parentMessageId: _parentId = Constants.NO_PARENT,
     clientTimestamp,
+    ltContextDestination = 'main',
   } = req.body;
 
   /** @type {OpenAI} */
@@ -443,6 +444,7 @@ const chatV2 = async (req, res) => {
       ...(response.responseMessage ?? response.finalMessage),
       text: response.text,
       parentMessageId: userMessageId,
+      ltContextDestination,
       conversationId,
       user: req.user.id,
       assistant_id,

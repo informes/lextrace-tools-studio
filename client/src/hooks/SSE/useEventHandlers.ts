@@ -767,7 +767,14 @@ export default function useEventHandlers({
             initialResponseId: submission.initialResponse.messageId,
           });
         } else if (requestMessage != null && responseMessage != null) {
-          finalMessages = [...messages, requestMessage, responseMessage];
+          const finalResponseMessage = {
+            ...responseMessage,
+            ltContextDestination:
+              responseMessage.ltContextDestination ??
+              submission.initialResponse.ltContextDestination ??
+              'main',
+          };
+          finalMessages = [...messages, requestMessage, finalResponseMessage];
         }
 
         /* Preserve files from current messages when server response lacks them */

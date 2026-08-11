@@ -283,6 +283,7 @@ router.post('/chat/abort', async (req, res) => {
       const responseMessage = {
         messageId: jobData.responseMessageId,
         parentMessageId: jobData.userMessage.messageId,
+        ltContextDestination: jobData.userMessage.ltContextDestination ?? 'main',
         conversationId: jobData.conversationId,
         content: content || [],
         text: text || '',

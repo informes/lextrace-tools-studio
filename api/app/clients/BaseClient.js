@@ -705,6 +705,7 @@ class BaseClient {
       messageId: responseMessageId,
       conversationId,
       parentMessageId: userMessage.messageId,
+      ltContextDestination: userMessage.ltContextDestination ?? 'main',
       isCreatedByUser: false,
       isEdited,
       model: this.getResponseModel(),
