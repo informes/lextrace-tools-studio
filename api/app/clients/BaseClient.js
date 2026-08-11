@@ -591,18 +591,48 @@ class BaseClient {
     }
 
     /**
-     * When the userMessage is pushed to currentMessages, the parentMessage is the userMessageId.
-     * this only matters when buildMessages is utilizing the parentMessageId, and may vary on implementation
+     * Context Driver Studio M13: build an ephemeral cognitive message list.
+     * MongoDB history remains untouched; only the list passed to the model is filtered.
+     * Historical messages without an explicit destination are treated as Main Context.
      */
-    const parentMessageId = isEdited ? head : userMessage.messageId;
-    this.parentMessageId = parentMessageId;
+    const ltContextMode = this.options.req?.body?.ltContextMode ?? 'main';
+    const includeForContextMode = (message) => {
+      const destination = message.ltContextDestination ?? 'main';
+      if (destination === 'rag' || destination === 'excluded') {
+        return false;
+      }
+      if (ltContextMode === 'reserve_only') {
+        return destination === 'reserve';
+      }
+      if (ltContextMode === 'main_plus_reserve') {
+        return destination === 'main' || destination === 'reserve';
+      }
+      return destination === 'main';
+    };
+
+    const cognitiveMessages = this.currentMessages
+      .filter(includeForContextMode)
+      .map((message) => ({ ...message }));
+
+    for (let index = 0; index < cognitiveMessages.length; index += 1) {
+      cognitiveMessages[index].parentMessageId =
+        index === 0 ? Constants.NO_PARENT : cognitiveMessages[index - 1].messageId;
+    }
+
+    /**
+     * When the userMessage is pushed to currentMessages, the parentMessage is the userMessageId.
+     * The filtered cognitive list is re-linked so non-contiguous curation never breaks traversal.
+     */
+    const cognitiveParentMessageId =
+      cognitiveMessages[cognitiveMessages.length - 1]?.messageId ?? userMessage.messageId;
+    this.parentMessageId = cognitiveParentMessageId;
     let {
       prompt: payload,
       tokenCountMap,
       promptTokens,
     } = await this.buildMessages(
-      this.currentMessages,
-      parentMessageId,
+      cognitiveMessages,
+      cognitiveParentMessageId,
       this.getBuildMessagesOptions(opts),
       opts,
     );
