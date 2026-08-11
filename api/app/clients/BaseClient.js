@@ -142,6 +142,7 @@ const rehydrateMessageFileRefs = (refs, filesById, { preserveDisplayOnly = false
   return files.length > 0 ? files : undefined;
 };
 
+const { filterAndRelinkContextMessages } = require('./contextDriverFilter');
 class BaseClient {
   constructor(apiKey, options = {}) {
     this.apiKey = apiKey;
@@ -596,28 +597,11 @@ class BaseClient {
      * Historical messages without an explicit destination are treated as Main Context.
      */
     const ltContextMode = this.options.req?.body?.ltContextMode ?? 'main';
-    const includeForContextMode = (message) => {
-      const destination = message.ltContextDestination ?? 'main';
-      if (destination === 'rag' || destination === 'excluded') {
-        return false;
-      }
-      if (ltContextMode === 'reserve_only') {
-        return destination === 'reserve';
-      }
-      if (ltContextMode === 'main_plus_reserve') {
-        return destination === 'main' || destination === 'reserve';
-      }
-      return destination === 'main';
-    };
-
-    const cognitiveMessages = this.currentMessages
-      .filter(includeForContextMode)
-      .map((message) => ({ ...message }));
-
-    for (let index = 0; index < cognitiveMessages.length; index += 1) {
-      cognitiveMessages[index].parentMessageId =
-        index === 0 ? Constants.NO_PARENT : cognitiveMessages[index - 1].messageId;
-    }
+    const cognitiveMessages = filterAndRelinkContextMessages(
+      this.currentMessages,
+      ltContextMode,
+      Constants.NO_PARENT,
+    );
 
     /**
      * When the userMessage is pushed to currentMessages, the parentMessage is the userMessageId.
