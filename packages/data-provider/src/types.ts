@@ -260,6 +260,20 @@ export type TUpdateMessageContent = {
   text: string;
 };
 
+export type TUpdateContextDestinationRequest = {
+  conversationId: string;
+  messageId: string;
+  destination: ContextDestination;
+  comment?: string;
+  excludeLinkedResponse?: boolean;
+};
+
+export type TUpdateContextDestinationResponse = {
+  conversationId: string;
+  destination: ContextDestination;
+  updatedMessages: Array<Partial<TMessage>>;
+};
+
 export type TUpdateUserKeyRequest = {
   name: string;
   value: string;

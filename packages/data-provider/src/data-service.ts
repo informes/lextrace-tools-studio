@@ -893,6 +893,17 @@ export function updateMessageContent(payload: t.TUpdateMessageContent): Promise<
   return request.put(endpoints.messages({ conversationId, messageId }), { text, index });
 }
 
+export function updateContextDestination(
+  payload: t.TUpdateContextDestinationRequest,
+): Promise<t.TUpdateContextDestinationResponse> {
+  const { conversationId, messageId, destination, comment, excludeLinkedResponse } = payload;
+  return request.put(endpoints.contextDestination(conversationId, messageId), {
+    destination,
+    comment,
+    excludeLinkedResponse,
+  });
+}
+
 export const editArtifact = async ({
   messageId,
   ...params

@@ -382,6 +382,26 @@ export const useGetCustomConfigSpeechQuery = (
   );
 };
 
+export const useUpdateContextDestinationMutation = (
+  conversationId: string,
+  messageId: string,
+): UseMutationResult<
+  t.TUpdateContextDestinationResponse,
+  Error,
+  Omit<t.TUpdateContextDestinationRequest, 'conversationId' | 'messageId'>
+> => {
+  const queryClient = useQueryClient();
+  return useMutation(
+    (payload) =>
+      dataService.updateContextDestination({ conversationId, messageId, ...payload }),
+    {
+      onSuccess: () => {
+        queryClient.invalidateQueries([QueryKeys.messages, conversationId]);
+      },
+    },
+  );
+};
+
 export const useUpdateFeedbackMutation = (
   conversationId: string,
   messageId: string,
