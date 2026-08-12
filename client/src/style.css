@@ -3077,3 +3077,10 @@ html {
   font-weight: 400;
   line-height: 1.35;
 }
+
+/* Context Driver Studio M13: visual refinements */
+[data-testid="model-selector-button"] > div { display: none; }
+[data-testid="model-selector-button"] > span.flex-grow { color: rgb(170 170 170); font-size: 13px; font-weight: 400; letter-spacing: 0; }
+img[alt*="avatar"].rounded-full { filter: grayscale(1); opacity: 0.72; }
+.message-render.lt-message-assistant .message-content { transform: translateX(-1.75rem); }
+.message-render.lt-message-user { width: min(78%, 48rem); max-width: 48rem; margin-right: -0.75rem; }

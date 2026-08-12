@@ -186,6 +186,7 @@ const ContentRender = memo(function ContentRender({
         baseClasses.common,
         baseClasses.chat,
         conditionalClasses.focus,
+ msg.isCreatedByUser ? 'lt-message-user' : 'lt-message-assistant',
         'message-render',
       )}
     >
