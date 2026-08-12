@@ -2966,11 +2966,11 @@ html {
 
 /* Context Driver Studio M13: message geometry */
 .message-render.lt-message-user {
-  flex: 0 1 auto;
-  width: min(68%, 42rem);
-  max-width: 42rem;
-  margin-left: auto;
-  margin-right: 2.5rem;
+  flex: 1 1 0% !important;
+  width: auto !important;
+  max-width: 47rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
   flex-direction: row;
 }
 
@@ -2979,8 +2979,11 @@ html {
   display: none;
 }
 
-.lt-message-user .lt-user-turn {
-  width: 100%;
+.lt-message-user .user-turn {
+  width: 68% !important;
+  max-width: none !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
 }
 
 .lt-message-user .message-content {
@@ -2994,10 +2997,9 @@ html {
   display: none;
 }
 
-@media (max-width: 768px) {
+@media (min-width: 1280px) {
   .message-render.lt-message-user {
-    width: min(88%, 42rem);
-    margin-right: 0.75rem;
+    max-width: 55rem !important;
   }
 }
 
